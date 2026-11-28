@@ -1,2 +1,8 @@
-# marcosSanchezMorocho.github.io
-Tarea Pope - Marcos Sánchez Morocho - 2º DAW IPEII
+# Portafolio de Marcos Sánchez Morocho
+# Desarrollador full stack junior - Estudiante de Desarrollo de Aplicaciones Web
+
+Portafolio Personal para la Empleabilidad (POPE) -  
+
+Web: https://marcossanchezmorocho.github.io/
+
+Incluye proyectos, habilidades, formación, análisis DAFO y CAME, y marca personal. Hecho con HTML y CSS, sin frameworks.
