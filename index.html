@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcos Sánchez Morocho · Desarrollador/a Full Stack</title>
+<meta name="description" content="Portafolio de Marcos Sánchez Morocho, desarrollador/a web full stack junior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F7; --card:#FFFFFF; --ink:#14213D; --muted:#4A5675;
+  --front:#2F54EB; --back:#0E8F7E; --line:#C9D2E3;
+  --display:"Bricolage Grotesque","Segoe UI",sans-serif;
+  --body:"Public Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--body)}
+a{color:var(--front)}
+:focus-visible{outline:3px solid var(--front);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:1.5rem}
+h3{font-size:1.2rem;font-weight:800}
+p{max-width:68ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+
+/* Menú */
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.logo{font-family:var(--display);font-weight:800;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+nav a:hover{color:var(--ink)}
+
+/* Hero dividido: lo que se ve / lo que no se ve */
+.hero{display:grid;grid-template-columns:1fr 1fr;border-top:0;padding:0}
+.half{padding:4rem 2rem;min-height:420px}
+.half.f{background:var(--front);color:#fff}
+.half.b{background:var(--ink);color:#E7ECF7}
+.half h2{font-size:1.1rem;font-weight:500;margin-bottom:1rem;opacity:.85}
+.half ul{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.5}
+.half.b ul{color:#6FE0CF}
+.intro{padding:3.4rem 0 0}
+.intro h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.intro p{font-size:1.15rem;color:var(--muted);margin:1.25rem 0 2rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;margin-right:.6rem}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+
+/* Tarjetas con dos formas distintas según su función */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1.4rem}
+.box.front{border-top:5px solid var(--front)}
+.box.back{border-top:5px solid var(--back)}
+.box.soft{border-top:5px solid var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:.8rem 0 0}
+.tags li{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.15rem .75rem;font-size:.88rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.2rem 0 .6rem}
+
+.lead{font-family:var(--display);font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800;max-width:none;margin:0 0 .6rem}
+/* Línea de tiempo (aquí sí hay un orden cronológico) */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:3px solid var(--line)}
+.timeline li{position:relative;margin-bottom:1.6rem}
+.timeline li::before{content:"";position:absolute;left:-1.95rem;top:.5rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--front)}
+
+
+.dafo{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.dafo ul,.box ul.plain{padding-left:1.1rem;margin:.6rem 0 0}
+.dafo li{margin-bottom:.5rem}
+footer.end{background:var(--ink);color:#E7ECF7;padding:2.5rem 0;margin-top:2rem}
+footer.end a{color:#6FE0CF}
+
+
+.half.f{padding-left:max(2rem,calc((100% - 1080px)/2 + 1.25rem))}
+.half.b{padding-right:max(2rem,calc((100% - 1080px)/2 + 1.25rem))}
+
+/* Bloques de color */
+.box{color:var(--ink)}
+section.tint-blue{background:#DCE6FF}
+section.tint-teal{background:#DDF1EC}
+section.white{background:#fff}
+section.dark{background:var(--ink);color:#E7ECF7;border-top:0}
+section.blue{background:var(--front);color:#fff;border-top:0}
+section.blue .lead{color:#fff}
+button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
+
+/* DAFO y CAME: títulos visibles, explicación desplegable */
+.dafo ul{list-style:none;padding:0;margin:.8rem 0 0}
+.dafo li{margin:0;border-top:1px solid rgba(20,33,61,.14)}
+.dafo summary{cursor:pointer;padding:.6rem 0;font-weight:600;list-style:none;display:flex;gap:.6rem;align-items:baseline}
+.dafo summary::-webkit-details-marker{display:none}
+.dafo summary::before{content:"+";font-weight:800;color:var(--muted);flex:0 0 1ch}
+.dafo details[open] summary::before{content:"\2013"}
+.dafo details p{margin:0 0 .8rem 1.6rem;font-size:.95rem;color:var(--muted)}
+.box.neg{background:#FBE9ED;border-top-color:#C03A5B}
+.box.pos{background:#E4F4EF;border-top-color:var(--back)}
+.box.act{background:#E8EEFD;border-top-color:var(--front)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .half.f{padding-left:1.25rem}
+  .half.b{padding-right:1.25rem}
+  .half{min-height:0;padding:2.2rem 1.25rem}
+  .dafo{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Marcos Sánchez Morocho</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#diario">Diario</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#analisis">DAFO y CAME</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap intro">
+    <h1>Marcos Sánchez Morocho</h1>
+    <p>Desarrollador/a web full stack junior. Creo herramientas web que resuelven problemas reales, como una aplicación que ya usan varios cajeros de una gran superficie.</p>
+    <a class="btn" href="#proyectos">Ver proyectos</a>
+    <a class="btn alt" href="assets/cv.pdf" download>Descargar CV</a>
+  </div>
+
+  <div class="hero" role="presentation" style="margin-top:3.4rem">
+    <div class="half f">
+      <h2>Lo que se ve</h2>
+      <ul><li>HTML y CSS</li><li>JavaScript</li><li>Bootstrap y Webpack</li></ul>
+    </div>
+    <div class="half b">
+      <h2>Lo que no se ve</h2>
+      <ul><li>Python y Flask</li><li>Datos con pandas</li><li>Consumo de APIs</li></ul>
+    </div>
+  </div>
+
+  <section id="sobre-mi" class="tint-blue"><div class="wrap">
+    <h2>Sobre mí</h2>
+    <p>Soy estudiante de Desarrollo de Aplicaciones Web, con base en Python, JavaScript y Java. He hecho unas prácticas de tres semanas como desarrollador full stack y trabajé dos años como motion designer y editor, de donde vienen mi organización con los plazos y mi costumbre de trabajar con el feedback de los clientes. Me interesa crear herramientas que resuelvan problemas reales: mi aplicación OCR a QR la desarrollé para un usuario real, y hoy la usan también sus compañeras. Busco mi primera oportunidad como desarrollador full stack junior.</p>
+  </div></section>
+
+  <section id="habilidades" class="tint-teal"><div class="wrap">
+    <h2>Habilidades</h2>
+    <div class="grid">
+      <div class="box front"><h3>Técnicas (duras)</h3>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>PHP</li><li>WordPress</li><li>Bootstrap</li><li>Jinja2</li><li>Webpack</li><li>pandas</li><li>scikit-learn</li><li>Tesseract.js</li><li>CustomTkinter</li><li>Pytest</li><li>Git y GitHub</li><li>Linux (Debian)</li><li>Docker</li><li>Tailscale</li><li>Java (básico)</li><li>Inglés B2 (Cambridge)</li></ul></div>
+      <div class="box back"><h3>Personales (blandas)</h3>
+        <ul class="tags"><li>Organización con plazos</li><li>Trabajo con feedback de clientes</li><li>Atención al detalle</li><li>Iniciativa</li><li>Orientación al usuario final</li></ul></div>
+      <div class="box soft"><h3>Autodidactas</h3>
+        <ul class="tags"><li>Full Stack JavaScript (The Odin Project)</li><li>CS50x y CS50P (Harvard)</li><li>CustomTkinter con documentación oficial</li><li>Machine learning con tutoriales</li><li>Servidor doméstico con Debian, Docker y Tailscale</li><li>Administración de servidores de juegos</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="proyectos"><div class="wrap">
+    <h2>Muestras de trabajo</h2>
+    <div class="grid">
+      <article class="box front">
+        <h3>filmFRIEND</h3>
+        <p class="meta">2024 · Proyecto final de CS50</p>
+        <p>Aplicación web que recomienda películas a partir de una que te gustó, usando filtrado colaborativo con datos de MovieLens. Incluye buscador que tolera erratas y fichas con datos de la API de TMDB.</p>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>Jinja2</li><li>pandas</li><li>scikit-learn</li><li>Bootstrap</li></ul>
+        <p><a href="https://youtu.be/kC_MvwgCsr8">Ver vídeo demo</a> · <a href="https://github.com/marcosSanchezMorocho/filmFRIEND">Ver código</a></p>
+      </article>
+      <article class="box back">
+        <h3>OCR a QR para Leroy Merlin</h3>
+        <p class="meta">2025 · Proyecto personal con usuarios reales</p>
+        <p>Aplicación web que lee con la cámara del móvil los códigos de producto de Leroy Merlin y genera su código QR. La hice en un par de meses para ayudar a mi hermano en su trabajo como cajero, y hoy la usan también sus compañeras. Preprocesa la imagen para mejorar el reconocimiento y se adapta a móvil, tableta y escritorio.</p>
+        <ul class="tags"><li>JavaScript</li><li>Tesseract.js</li><li>Webpack</li><li>HTML5</li><li>CSS3</li></ul>
+        <p><a href="https://marcossanchezmorocho.github.io/ocr-text-to-qr/">Ver demo</a> · <a href="https://github.com/marcosSanchezMorocho/ocr-text-to-qr">Ver código</a></p>
+      </article>
+      <article class="box soft">
+        <h3>KaijuKana</h3>
+        <p class="meta">2024 · Proyecto final de CS50P</p>
+        <p>Programa con interfaz gráfica para aprender hiragana y katakana mediante cuestionarios aleatorios, con puntuación y repaso de errores. Lo reestructuré con clases tras un reto de diseño.</p>
+        <ul class="tags"><li>Python</li><li>CustomTkinter</li><li>Pytest</li><li>CSV</li></ul>
+        <p><a href="https://youtu.be/6qzIoshZpVU">Ver vídeo demo</a> · <a href="https://github.com/marcosSanchezMorocho/CS50P-Final-Project-KaijuKana">Ver código</a></p>
+      </article>
+      <article class="box front">
+        <h3>Done &amp; Dusted</h3>
+        <p class="meta">2025 · Basado en The Odin Project</p>
+        <p>Lista de tareas organizada en proyectos, con vistas por fecha y prioridad, edición directa sobre la tarea y datos guardados en el navegador. Hecha con JavaScript sin frameworks.</p>
+        <ul class="tags"><li>JavaScript</li><li>Webpack 5</li><li>date-fns</li><li>localStorage</li></ul>
+        <p><a href="https://marcossanchezmorocho.github.io/odin-todo/">Ver demo</a> · <a href="https://github.com/marcosSanchezMorocho/odin-todo">Ver código</a></p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="diario" class="dark"><div class="wrap">
+    <h2>Diario de construcción</h2>
+    <p>Es el método que sigo al terminar un proyecto: una entrada corta con un problema que encontré y cómo lo resolví. Aquí está la del proyecto que presento como principal.</p>
+    <article class="box back" style="margin-top:1.2rem">
+      <h3>Cuando el OCR no leía bien los números</h3>
+      <p class="meta">2025 · Aplicación OCR a QR</p>
+      <p><strong>El problema.</strong> La aplicación lee con la cámara los códigos de producto de Leroy Merlin. En una caja tiene que acertar todos los dígitos, porque un solo número mal leído da un QR que no sirve. Al principio, el OCR no detectaba bien los números.</p>
+      <p><strong>Cómo lo resolví.</strong> Preprocesé la imagen antes de dársela al OCR. Apliqué filtros (escala de grises y desenfoque) y los fui ajustando una y otra vez hasta conseguir un resultado aceptable. Además, la aplicación solo da por buena una lectura si encaja con el formato de los códigos (991 seguido de 14 dígitos), así que descarta resultados que no tienen sentido.</p>
+      <p><strong>Lo que aprendí.</strong> Que un buen resultado en OCR depende tanto de preparar la imagen como del propio reconocimiento, y que ajustar poco a poco, probando, funciona mejor que buscar la configuración perfecta a la primera.</p>
+    </article>
+  </div></section>
+
+  <section id="formacion"><div class="wrap">
+    <h2>Formación y certificaciones</h2>
+    <ol class="timeline">
+      <li><h3>Técnico Superior en Desarrollo de Aplicaciones Web</h3>
+        <p class="meta">CIFP «La Laboral» · Sectores Industrial y de Servicios · 2025 – 2027</p></li>
+      <li><h3>Full Stack JavaScript</h3>
+        <p class="meta">The Odin Project · 2024 – en progreso</p></li>
+      <li><h3>CS50x y CS50P (Harvard)</h3>
+        <p class="meta">CS50x: introducción a la informática · CS50P: programación con Python · Harvard University Online · 2024</p></li>
+      <li><h3>Bachillerato</h3>
+        <p class="meta">IES Valle del Jerte · 2018</p></li>
+    </ol>
+  </div></section>
+
+  <section id="experiencia" class="tint-blue"><div class="wrap">
+    <h2>Experiencia, voluntariado y logros</h2>
+    <div class="grid">
+      <div class="box soft"><h3>Experiencia laboral</h3>
+        <p><strong>Desarrollador full stack (prácticas)</strong><br>Sport Innovation Hub · abril 2025 · 3 semanas<br>Desarrollo con WordPress y PHP para un proyecto europeo de sostenibilidad en competiciones deportivas.</p>
+        <p><strong>Motion designer y editor</strong><br>OPIA Productions · 2022 – 2024<br>Trabajo por proyectos con plazos de entrega, revisiones con clientes y atención al detalle.</p></div>
+      <div class="box soft"><h3>Voluntariado</h3>
+        <p>Voluntariado en granjas en Irlanda (2019) para mejorar mi inglés en un entorno real. Aprendí a adaptarme a lugares y rutinas nuevas, a trabajar con autonomía y a comunicarme en otro idioma.</p></div>
+      <div class="box soft"><h3>Premios y logros</h3>
+        <ul class="plain"><li>Mención de honor en Bachillerato por mi rendimiento académico.</li><li>Certificado Cambridge B2 de inglés.</li><li>CS50x y CS50P (Harvard) completados.</li><li>Aplicación OCR a QR en uso real por varios cajeros.</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="analisis" class="white"><div class="wrap">
+    <h2>Análisis DAFO y CAME</h2>
+    <p>Cada punto se despliega con su explicación.</p>
+    <button class="btn alt" id="toggleAll" type="button">Desplegar todas las explicaciones</button>
+    <div class="dafo">
+      <div class="box neg"><h3>Debilidades</h3><ul><li><details><summary>Poca experiencia profesional</summary><p>Mi experiencia como desarrollador se limita a tres semanas de prácticas; el resto son proyectos personales y de formación.</p></details></li><li><details><summary>No domino los frameworks front-end (React, Angular, Vue)</summary><p>Mis proyectos usan JavaScript sin frameworks, y muchas ofertas piden alguno de ellos.</p></details></li><li><details><summary>Bases de datos sin aplicar en un proyecto real</summary><p>Conozco cómo funcionan, pero mis proyectos guardan los datos en archivos CSV o en localStorage, así que todavía no he puesto en práctica una base de datos en una aplicación propia.</p></details></li><li><details><summary>Back-end limitado a Flask y PHP/WordPress</summary><p>Mi Java es básico y no he trabajado con Node.js, tecnologías frecuentes en el sector.</p></details></li><li><details><summary>Sin experiencia de equipo en proyectos de código</summary><p>Todos mis proyectos han sido individuales, así que no he practicado la colaboración en un mismo repositorio.</p></details></li><li><details><summary>Me cuesta explicar lo técnico a otros</summary><p>Comunicar ideas técnicas a personas que no son del sector es una habilidad que todavía estoy entrenando.</p></details></li><li><details><summary>Me bloqueo cuando no sé por dónde empezar</summary><p>Necesito orientación en las decisiones iniciales de un proyecto y tardo en arrancar cuando el camino no está claro.</p></details></li></ul></div>
+      <div class="box neg"><h3>Amenazas</h3><ul><li><details><summary>Caída de las ofertas para juniors</summary><p>Según DigitalES, las ofertas para programadores junior cayeron un 33% en un año, mientras las de perfiles sénior subieron un 13%.</p></details></li><li><details><summary>La IA automatiza las tareas de entrada</summary><p>La IA generativa asume parte del trabajo rutinario que antes hacían los juniors, por lo que las empresas esperan que quien entra aporte más criterio desde el principio.</p></details></li><li><details><summary>Mucha competencia por menos puestos</summary><p>Con menos ofertas de entrada, compito con graduados, bootcamps y perfiles con más experiencia.</p></details></li><li><details><summary>Cambio constante de tecnologías</summary><p>El mercado premia a quien aprende rápido lo que se necesitará mañana, y mantenerse al día exige formación continua.</p></details></li><li><details><summary>Menos oferta tecnológica en mis zonas de origen y de estudio</summary><p>Soy de Extremadura y estudio en Asturias, y es posible que haya menos ofertas cerca que en las grandes ciudades; estoy dispuesto a mudarme, pero eso aumenta la competencia.</p></details></li><li><details><summary>Desajuste entre formación y mercado</summary><p>Uno de los frenos que señala DigitalES es la distancia entre lo que enseña la formación y lo que pide el mercado, así que el título por sí solo puede no bastar.</p></details></li></ul></div>
+      <div class="box pos"><h3>Fortalezas</h3><ul><li><details><summary>Iniciativa y curiosidad técnica sostenida</summary><p>Cuando algo me interesa dedico días a conseguirlo: monté un servidor doméstico con un portátil antiguo, hice que mis Kindle se sincronizaran por completo y administro servidores de juegos para mis amigos.</p></details></li><li><details><summary>Aprendizaje autodidacta</summary><p>Me he formado con The Odin Project, CS50x y CS50P, y aprendí CustomTkinter y machine learning con documentación y tutoriales.</p></details></li><li><details><summary>Orientación a resolver problemas reales</summary><p>Mi aplicación OCR a QR nació de la necesidad de un cajero y hoy la usan también sus compañeras.</p></details></li><li><details><summary>Proyectos terminados y bien documentados</summary><p>Mis proyectos tienen README, demo en línea y vídeo, lo que muestra que llego hasta el final y pienso en quien los va a usar.</p></details></li><li><details><summary>Base en sistemas y despliegue</summary><p>Manejo Linux, Docker y redes privadas con Tailscale, algo poco habitual en un perfil junior y muy útil para un full stack.</p></details></li><li><details><summary>Experiencia con plazos y clientes</summary><p>Dos años como motion designer y editor me enseñaron a trabajar con entregas fijas y a incorporar el feedback de clientes.</p></details></li><li><details><summary>Inglés B2 y experiencia en el extranjero</summary><p>Tengo el B2 de Cambridge y viví varios meses en Irlanda para mejorar mi inglés.</p></details></li><li><details><summary>Disponibilidad geográfica</summary><p>Estoy dispuesto a mudarme si encuentro un trabajo, lo que amplía mucho las ofertas a las que puedo optar.</p></details></li></ul></div>
+      <div class="box pos"><h3>Oportunidades</h3><ul><li><details><summary>El empleo tecnológico crece más que el resto</summary><p>Según COTEC, el empleo tech creció un 45,8% frente al 25,7% del empleo total, lo que indica una demanda estructural.</p></details></li><li><details><summary>Auge de las ofertas que piden herramientas de IA</summary><p>Las ofertas que exigen conocimientos de IA crecieron un 64% en un año, y puedo formarme en ellas para destacar.</p></details></li><li><details><summary>El mercado valora aprender rápido y el inglés</summary><p>Se premia aprender rápido, comunicarse en inglés y entender el impacto del código, algo que encaja con mi perfil autodidacta y mi B2 de Cambridge.</p></details></li><li><details><summary>Las empresas piden proyectos reales</summary><p>Se valora la experiencia en proyectos reales y conectar la tecnología con las necesidades de la organización; mi aplicación OCR a QR es un ejemplo.</p></details></li><li><details><summary>Prácticas del ciclo y contactos previos</summary><p>Las prácticas del ciclo y mi paso por Sport Innovation Hub pueden abrirme contactos y una vía de entrada a empresas.</p></details></li><li><details><summary>Visibilidad gratuita en línea</summary><p>GitHub Pages y GitHub permiten mostrar mi trabajo a reclutadores sin coste.</p></details></li></ul></div>
+    </div>
+    <h3 style="margin:2rem 0 1rem">Plan de acción (CAME)</h3>
+    <div class="dafo">
+      <div class="box act"><h3>Corregir debilidades</h3><ul><li><details><summary>Buscar experiencia en empresa</summary><p>Solicitaré las prácticas del ciclo en una empresa de desarrollo y colaboraré en issues sencillos de proyectos de código abierto para sumar experiencia real.</p></details></li><li><details><summary>Aprender React con un proyecto completo</summary><p>Rehacer Done &amp; Dusted con React me permite comparar con mi versión sin frameworks y tener un ejemplo para mostrar.</p></details></li><li><details><summary>Usar una base de datos real</summary><p>Mi próximo proyecto guardará los datos en SQL (por ejemplo PostgreSQL), aplicando lo que ya sé en la práctica.</p></details></li><li><details><summary>Ampliar el back-end</summary><p>Aprenderé Node.js con Express, aprovechando mi base en JavaScript, y reforzaré mi Java con el ciclo.</p></details></li><li><details><summary>Trabajar en equipo con Git</summary><p>Haré un proyecto con compañeros usando ramas, pull requests y revisión de código.</p></details></li><li><details><summary>Practicar la explicación técnica</summary><p>Escribiré READMEs claros y vídeos pensados para personas no técnicas, y practicaré mis exposiciones en voz alta.</p></details></li><li><details><summary>Dividir antes de empezar</summary><p>Antes de programar partiré cada proyecto en tareas pequeñas (con GitHub Issues) y empezaré por un prototipo mínimo para no bloquearme.</p></details></li></ul></div>
+      <div class="box act"><h3>Afrontar amenazas</h3><ul><li><details><summary>Ampliar dónde busco</summary><p>No dependeré solo de ofertas "junior": buscaré prácticas, pymes, agencias y el sector deportivo donde ya tengo contactos.</p></details></li><li><details><summary>Usar la IA con criterio propio</summary><p>Usaré asistentes de IA como herramienta y explicaré en mis READMEs las decisiones que tomo, para demostrar criterio.</p></details></li><li><details><summary>Diferenciarme de otros candidatos</summary><p>Mis proyectos con usuarios reales, un portafolio cuidado me distinguirán de quien solo presenta ejercicios.</p></details></li><li><details><summary>Mantener una rutina de aprendizaje</summary><p>Reservaré horas fijas cada semana para formarme y añadiré una tecnología nueva cada trimestre.</p></details></li><li><details><summary>Buscar fuera de mi zona</summary><p>Miraré ofertas en remoto y en ciudades grandes, y aprovecharé mi disponibilidad para mudarme.</p></details></li><li><details><summary>Alinear mi formación con el mercado</summary><p>Cada pocos meses revisaré ofertas reales y priorizaré aprender lo que más se pide.</p></details></li></ul></div>
+      <div class="box act"><h3>Mantener fortalezas</h3><ul><li><details><summary>Cuidar mi iniciativa</summary><p>Seguiré con proyectos por curiosidad, como el servidor doméstico, y los documentaré.</p></details></li><li><details><summary>Seguir aprendiendo por mi cuenta</summary><p>Terminaré The Odin Project y seguiré con cursos y documentación oficial.</p></details></li><li><details><summary>Buscar problemas reales</summary><p>Mantendré la aplicación OCR a QR y recogeré el feedback de sus usuarios para mejorarla.</p></details></li><li><details><summary>Documentar cada proyecto</summary><p>Cada repositorio tendrá README, demo y capturas, empezando por completar los que aún no los tienen.</p></details></li><li><details><summary>Mantener mis habilidades de sistemas</summary><p>Seguiré usando Linux, Docker y Tailscale, y desplegaré mis proyectos con ellos.</p></details></li><li><details><summary>Mantener mi organización</summary><p>Aplicaré la planificación por entregas de mi etapa en OPIA a mis proyectos de desarrollo.</p></details></li><li><details><summary>Mantener el inglés</summary><p>Leeré documentación y contenido técnico en inglés para conservar mi nivel B2.</p></details></li><li><details><summary>Mantener la disponibilidad</summary><p>Seguiré abierto a mudarme, con vehículo propio y carnet de conducir.</p></details></li></ul></div>
+      <div class="box act"><h3>Explotar oportunidades</h3><ul><li><details><summary>Postular de forma constante</summary><p>Con un mercado tech que crece, enviaré candidaturas de manera regular en lugar de esperar a terminar el ciclo.</p></details></li><li><details><summary>Formarme en IA aplicada</summary><p>Aprenderé a integrar IA en proyectos y añadiré una función de IA a uno de ellos.</p></details></li><li><details><summary>Mostrar mi ritmo de aprendizaje</summary><p>Pondré fechas y evolución en mi portafolio y escribiré un README en inglés en un proyecto.</p></details></li><li><details><summary>Ofrecer herramientas a medida</summary><p>Propondré a pequeños negocios y asociaciones crear herramientas útiles, como hice con el OCR.</p></details></li><li><details><summary>Aprovechar mis contactos</summary><p>Mantendré el contacto con Sport Innovation Hub y con compañeros, y pediré recomendaciones.</p></details></li><li><details><summary>Publicar mi portafolio</summary><p>Pondré el portafolio en GitHub Pages y fijaré mis mejores repositorios en mi perfil de GitHub.</p></details></li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="marca" class="blue"><div class="wrap">
+    <h2>Marca personal y visibilidad</h2>
+    <p class="lead">Curioso por naturaleza, tenaz hasta resolverlo.</p>
+    <p>Quiero que me recuerden como el candidato que muestra curiosidad y trabaja hasta que está resuelto. La portada ya lo refleja: lo que se ve y lo que no se ve, porque me interesan las dos partes.</p>
+    <div class="grid" style="margin:1.5rem 0">
+      <div class="box front"><h3>Curioso</h3><p>Aprendo por interés propio: un servidor doméstico con Debian y Docker, mis Kindle modificados, CS50 y The Odin Project.</p></div>
+      <div class="box back"><h3>Detallista</h3><p>Cuido el acabado: READMEs completos, demos y vídeos, y la atención al detalle que aprendí trabajando con clientes.</p></div>
+      <div class="box soft"><h3>Creativo</h3><p>Vengo del motion design y la edición, y cuido el diseño de lo que construyo y cómo lo cuento.</p></div>
+      <div class="box front"><h3>Tenaz</h3><p>Dedico los días que hagan falta hasta que algo funciona.</p></div>
+      <div class="box back"><h3>Resolutivo</h3><p>Convierto una necesidad concreta en una herramienta que se usa, como la aplicación OCR a QR.</p></div>
+    </div>
+    <h3 style="margin-bottom:.8rem">Cómo me doy a conocer</h3>
+    <div class="box soft"><ul class="plain"><li><strong>Identidad coherente.</strong> Mismo nombre y misma descripción corta en GitHub y en este portafolio (usuario marcosSanchezMorocho).</li><li><strong>GitHub como escaparate.</strong> Un README de presentación en mi perfil y mis mejores repositorios fijados, cada uno con README, demo y capturas.</li><li><strong>Diario de construcción.</strong> Por cada proyecto terminado, una entrada corta sobre el problema que encontré y cómo lo resolví. Une lo detallista con lo tenaz y entrena mi forma de explicar lo técnico.</li><li><strong>Demos y vídeos.</strong> Cada proyecto se puede probar y ver en un vídeo breve, para que un reclutador lo revise en pocos minutos.</li><li><strong>Casos reales.</strong> Cuento la historia de la aplicación OCR a QR: el problema, la solución y cómo se usa hoy.</li><li><strong>Revisión periódica.</strong> Actualizo el portafolio al terminar un proyecto y lo repaso cada pocos meses.</li></ul></div>
+  </div></section>
+
+  <section id="contacto"><div class="wrap">
+    <h2>Contacto</h2>
+    <p><a href="mailto:msanchezmorocho@gmail.com">msanchezmorocho@gmail.com</a> · <a href="https://github.com/marcosSanchezMorocho">GitHub</a></p>
+    <p class="meta">Asturias · Disponibilidad para mudarme · Vehículo propio y carnet de conducir</p>
+  </div></section>
+</main>
+
+<footer class="end"><div class="wrap">
+  <p>© 2026 Marcos Sánchez Morocho. Portafolio Personal para la Empleabilidad.</p>
+</div></footer>
+
+<script>
+document.getElementById('toggleAll').addEventListener('click',function(){
+  var open=this.dataset.open!=='1';
+  document.querySelectorAll('#analisis details').forEach(function(d){d.open=open});
+  this.dataset.open=open?'1':'0';
+  this.textContent=open?'Plegar todas las explicaciones':'Desplegar todas las explicaciones';
+});
+</script>
+</body>
+</html>
