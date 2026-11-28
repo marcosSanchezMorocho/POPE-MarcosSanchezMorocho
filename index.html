@@ -20,6 +20,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--body)}
 a{color:var(--front)}
 :focus-visible{outline:3px solid var(--front);outline-offset:3px}
+header.top :focus-visible{outline-color:#6FE0CF}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:1.5rem}
 h3{font-size:1.2rem;font-weight:800}
@@ -28,12 +29,12 @@ p{max-width:68ch}
 section{padding:3.5rem 0;border-top:1px solid var(--line)}
 
 /* Menú */
-header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid #2A3A63}
 header.top .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
-.logo{font-family:var(--display);font-weight:800;text-decoration:none;color:var(--ink)}
+.logo{font-family:var(--display);font-weight:800;text-decoration:none;color:#fff}
 nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
-nav a:hover{color:var(--ink)}
+nav a{color:#C9D2E3;text-decoration:none;font-weight:600;font-size:.92rem}
+nav a:hover{color:#fff}
 
 /* Hero dividido: lo que se ve / lo que no se ve */
 .hero{display:grid;grid-template-columns:1fr 1fr;border-top:0;padding:0}
@@ -43,9 +44,9 @@ nav a:hover{color:var(--ink)}
 .half h2{font-size:1.1rem;font-weight:500;margin-bottom:1rem;opacity:.85}
 .half ul{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.5}
 .half.b ul{color:#6FE0CF}
-.intro{padding:3.4rem 0 0}
+.intro{padding:4.6rem 0 0}
 .intro h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
-.intro p{font-size:1.15rem;color:var(--muted);margin:1.25rem 0 2rem}
+.intro p{font-size:1.15rem;color:var(--muted);margin:1.5rem 0 2.4rem}
 .btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;margin-right:.6rem}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 
@@ -73,13 +74,11 @@ footer.end{background:var(--ink);color:#E7ECF7;padding:2.5rem 0;margin-top:2rem}
 footer.end a{color:#6FE0CF}
 
 
-.half.f{padding-left:max(2rem,calc((100% - 1080px)/2 + 1.25rem))}
-.half.b{padding-right:max(2rem,calc((100% - 1080px)/2 + 1.25rem))}
+.half.f{padding-left:max(2rem,calc((100vw - 1080px)/2 + 1.25rem))}
+.half.b{padding-right:max(2rem,calc((100vw - 1080px)/2 + 1.25rem))}
 
 /* Bloques de color */
 .box{color:var(--ink)}
-section.tint-blue{background:#DCE6FF}
-section.tint-teal{background:#DDF1EC}
 section.white{background:#fff}
 section.dark{background:var(--ink);color:#E7ECF7;border-top:0}
 section.blue{background:var(--front);color:#fff;border-top:0}
@@ -97,6 +96,17 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
 .box.neg{background:#FBE9ED;border-top-color:#C03A5B}
 .box.pos{background:#E4F4EF;border-top-color:var(--back)}
 .box.act{background:#E8EEFD;border-top-color:var(--front)}
+
+
+/* Acentos en verde */
+h2{display:inline-block;padding-bottom:.6rem;margin-bottom:1.2rem;background:linear-gradient(#6FE0CF,#6FE0CF) 0 100%/3.5rem .3rem no-repeat}
+.half h2{display:block;padding:0;background:none;margin-bottom:1rem}
+section.dark h2{color:#6FE0CF}
+section.blue .lead{color:#6FE0CF}
+nav a:hover{box-shadow:inset 0 -3px #6FE0CF}
+.btn:hover{background:#6FE0CF;color:var(--ink)}
+.timeline li::before{background:#6FE0CF;box-shadow:0 0 0 3px var(--ink)}
+.logo{box-shadow:inset 0 -.35em #6FE0CF}
 
 @media (max-width:760px){
   .hero{grid-template-columns:1fr}
@@ -136,7 +146,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
     <a class="btn alt" href="assets/cv.pdf" download>Descargar CV</a>
   </div>
 
-  <div class="hero" role="presentation" style="margin-top:3.4rem">
+  <div class="hero" role="presentation" style="margin-top:4.6rem">
     <div class="half f">
       <h2>Lo que se ve</h2>
       <ul><li>HTML y CSS</li><li>JavaScript</li><li>Bootstrap y Webpack</li></ul>
@@ -147,12 +157,12 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
     </div>
   </div>
 
-  <section id="sobre-mi" class="tint-blue"><div class="wrap">
+  <section id="sobre-mi"><div class="wrap">
     <h2>Sobre mí</h2>
     <p>Soy estudiante de Desarrollo de Aplicaciones Web, con base en Python, JavaScript y Java. He hecho unas prácticas de tres semanas como desarrollador full stack y trabajé dos años como motion designer y editor, de donde vienen mi organización con los plazos y mi costumbre de trabajar con el feedback de los clientes. Me interesa crear herramientas que resuelvan problemas reales: mi aplicación OCR a QR la desarrollé para un usuario real, y hoy la usan también sus compañeras. Busco mi primera oportunidad como desarrollador full stack junior.</p>
   </div></section>
 
-  <section id="habilidades" class="tint-teal"><div class="wrap">
+  <section id="habilidades" class="dark"><div class="wrap">
     <h2>Habilidades</h2>
     <div class="grid">
       <div class="box front"><h3>Técnicas (duras)</h3>
@@ -198,7 +208,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
     </div>
   </div></section>
 
-  <section id="diario" class="dark"><div class="wrap">
+  <section id="diario" class="blue"><div class="wrap">
     <h2>Diario de construcción</h2>
     <p>Es el método que sigo al terminar un proyecto: una entrada corta con un problema que encontré y cómo lo resolví. Aquí está la del proyecto que presento como principal.</p>
     <article class="box back" style="margin-top:1.2rem">
@@ -224,7 +234,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;margin:0 0 1.5rem}
     </ol>
   </div></section>
 
-  <section id="experiencia" class="tint-blue"><div class="wrap">
+  <section id="experiencia" class="dark"><div class="wrap">
     <h2>Experiencia, voluntariado y logros</h2>
     <div class="grid">
       <div class="box soft"><h3>Experiencia laboral</h3>
