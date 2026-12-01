@@ -116,6 +116,31 @@ nav a:hover{box-shadow:inset 0 -3px #6FE0CF}
 .shot{display:block;width:calc(100% + 2.8rem);height:170px;object-fit:cover;object-position:center top;margin:-1.4rem -1.4rem 1.1rem;border-bottom:1px solid var(--line)}
 #contacto a .ic{color:var(--front)}
 
+
+/* Animaciones */
+html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro>*{animation:rise .7s ease both}
+.intro>*:nth-child(2){animation-delay:.12s}
+.intro>*:nth-child(3){animation-delay:.24s}
+.intro>*:nth-child(4){animation-delay:.36s}
+.half>*{animation:rise .8s ease both;animation-delay:.45s}
+.half.b>*{animation-delay:.6s}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+#proyectos .box{transition:transform .25s ease,box-shadow .25s ease}
+#proyectos .box:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(20,33,61,.2)}
+.chip{transition:transform .25s ease}
+.box:hover .chip{transform:scale(1.12) rotate(-8deg)}
+nav a{transition:color .2s,box-shadow .2s}
+nav a.active{color:#fff;box-shadow:inset 0 -3px #6FE0CF}
+.dafo details[open] p{animation:rise .35s ease both}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
 @media (max-width:760px){
   .hero{grid-template-columns:1fr}
   .half.f{padding-left:1.25rem}
@@ -125,6 +150,7 @@ nav a:hover{box-shadow:inset 0 -3px #6FE0CF}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-shieldalert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol></defs></svg>
@@ -211,7 +237,7 @@ nav a:hover{box-shadow:inset 0 -3px #6FE0CF}
         <p><a href="https://youtu.be/6qzIoshZpVU">Ver vídeo demo</a> · <a href="https://github.com/marcosSanchezMorocho/CS50P-Final-Project-KaijuKana">Ver código</a></p>
       </article>
       <article class="box front">
-        <img class="shot" src="assets/done-n-dusted.jpg" width="960" height="540" loading="lazy" alt="Pantalla de Done & Dusted, con proyectos y todos de distintos niveles de prioridad">
+        <img class="shot" src="assets/done-and-dusted.jpg" width="960" height="360" loading="lazy" alt="Pantalla de Done &amp; Dusted con una lista de tareas ordenadas por prioridad">
         <h3>Done &amp; Dusted</h3>
         <p class="meta">2025 · Basado en The Odin Project</p>
         <p>Lista de tareas organizada en proyectos, con vistas por fecha y prioridad, edición directa sobre la tarea y datos guardados en el navegador. Hecha con JavaScript sin frameworks.</p>
@@ -240,7 +266,7 @@ nav a:hover{box-shadow:inset 0 -3px #6FE0CF}
         <p class="meta">CIFP «La Laboral» · Sectores Industrial y de Servicios · 2025 – 2027</p></li>
       <li><h3>Full Stack JavaScript</h3>
         <p class="meta">The Odin Project · 2024 – en progreso</p></li>
-      <li><h3>CS50x y CS50P (Harvard Online)</h3>
+      <li><h3>CS50x y CS50P (Harvard)</h3>
         <p class="meta">CS50x: introducción a la informática · CS50P: programación con Python · Harvard University Online · 2024</p></li>
       <li><h3>Bachillerato</h3>
         <p class="meta">IES Valle del Jerte · 2018</p></li>
@@ -314,6 +340,28 @@ document.getElementById('toggleAll').addEventListener('click',function(){
   this.dataset.open=open?'1':'0';
   this.textContent=open?'Plegar todas las explicaciones':'Desplegar todas las explicaciones';
 });
+
+(function(){
+  var els=document.querySelectorAll('section h2, section .box, .timeline li, section .lead');
+  var kids=new Map();
+  els.forEach(function(el){
+    var n=kids.get(el.parentNode)||0; kids.set(el.parentNode,n+1);
+    el.classList.add('reveal'); el.style.setProperty('--d',(Math.min(n,5)*0.08)+'s');
+  });
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.remove('reveal')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target; el.classList.add('in'); io.unobserve(el);
+    setTimeout(function(){el.classList.remove('reveal','in');el.style.removeProperty('--d')},1100);
+  })},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+  var links={};document.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting||!links[e.target.id])return;
+    Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===e.target.id)});
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(sec){so.observe(sec)});
+})();
 </script>
 </body>
 </html>
